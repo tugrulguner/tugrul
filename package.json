@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "check": "python3 scripts/build-career.py --check && python3 scripts/check-career-sync.py && python3 scripts/validate-resume.py && python3 -m unittest discover -s tests -v && node tests/posthog-conversion-runtime.test.mjs && node tests/posthog-sdk-privacy.browser.mjs && node scripts/check-site.mjs && node tests/profile-hierarchy.browser.mjs && npm run articles:check && npm run science:check",
+    "check": "node --test tests/dependency-security.test.mjs && python3 scripts/build-career.py --check && python3 scripts/check-career-sync.py && python3 scripts/validate-resume.py && python3 -m unittest discover -s tests -v && node tests/posthog-conversion-runtime.test.mjs && node tests/posthog-sdk-privacy.browser.mjs && node scripts/check-site.mjs && node tests/profile-hierarchy.browser.mjs && npm run articles:check && npm run science:check",
     "articles:seed": "node scripts/build-x-articles.mjs",
     "science:seed": "node scripts/build-science-issues.mjs",
     "science:check": "node scripts/build-science-issues.mjs --check && node --test tests/science-newsletter.test.mjs && node tests/science-newsletter.browser.mjs",
@@ -16,7 +16,12 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.64.0",
-    "wrangler": "^4.143.0"
+    "wrangler": "^4.170.0"
+  },
+  "overrides": {
+    "miniflare@5.20261129.0-beta": {
+      "ws": "8.23.0"
+    }
   },
   "dependencies": {
     "saxes": "6.0.0"
